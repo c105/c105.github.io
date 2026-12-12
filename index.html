@@ -1,94 +1,145 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stream live TV channels worldwide</title>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JC3K75P3C8"></script>
-    <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f0f0f">
 
-  gtag('config', 'G-JC3K75P3C8');
-    </script>
-    <!-- Meta Tags for SEO -->
-    <meta name="description" content="Stream live TV channels worldwide with ease" />
-    <meta property="og:title" content="Watch Live Channels Worldwide FREE!" />
-    <meta property="og:url" content="https://c105.github.io" />
-    <meta property="og:image" content="https://repository-images.githubusercontent.com/883697025/12ea1929-fd99-4851-a0d3-c186938a1af4" />
-    <meta property="og:type" content="website" />
-    <meta property="og:description" content="Stream live TV channels worldwide with ease" />
-    <meta property="fb:app_id" content="2037745979991972" />
-    <!-- Fonts and Icons -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <title>Live TV | c105</title>
+  <meta name="description" content="Watch live TV channels from around the world.">
 
-    <!-- Player and Custom Styles -->
-    <link rel="stylesheet" href="https://cdn.vidstack.io/player.css" />
-    <link rel="stylesheet" href="https://cdn.vidstack.io/plyr.css" />
-    <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.vidstack.io/player.css">
+  <link rel="stylesheet" href="https://cdn.vidstack.io/plyr.css">
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <div class="container">
-        <!-- Navigation Bar -->
-        <div class="nav">
-            <button class="nav-item toggle-button" id="toggleMenuButton" aria-label="Toggle Menu">
-                <i class="fas fa-bars"></i>
-            </button>
-            <div class="flex-grow"></div>
-            <button id="darkModeToggle" class="nav-item" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
-                <i class="fas fa-moon"></i>
-            </button>
+  <div class="app">
+
+    <header class="topbar">
+      <div class="brand">
+        <button id="toggleMenuButton" class="icon-button" aria-label="Toggle channel menu">
+          <i class="fas fa-bars"></i>
+        </button>
+        <a href="./" class="brand-name">c105<span> TV</span></a>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="live-indicator"><span></span> LIVE TV</span>
+        <button id="darkModeToggle" class="icon-button" aria-label="Toggle theme" title="Toggle theme">
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+
+      <section class="media-column">
+        <div class="player-shell">
+          <div id="player">
+            <div class="player-placeholder">
+              <i class="fas fa-tv"></i>
+              <h2>Welcome to c105 TV</h2>
+              <p>Select a channel to start watching.</p>
+            </div>
+          </div>
         </div>
 
-        <!-- Main Content Area -->
-        <div class="main" >
-            <!-- Media Player Column -->
-            <div class="col " id="media" style="flex: 1">
-                <div id="player"></div>
+        <section class="now-playing">
+          <div class="now-playing-info">
+            <div class="channel-logo-wrap">
+              <img id="current-logo" src="" alt="" hidden>
+              <i id="default-channel-icon" class="fas fa-tv"></i>
             </div>
 
-            <!-- Menu Column -->
-            <div class="col menu" id="menu">
-                <div class="_ac">
-                    <div class="_ac-item">
-                        <span class="_ac-header">
-                            <label for="country-selector" class="sr-only">Select Country</label>
-                            <select id="country-selector" class="_ac-button" aria-label="Country Selector">
-                                <option value="PH">Philippines</option>
-                                <option value="JP">Japan</option>
-                                <option value="TW">Taiwan</option>
-                                <option value="KR">Korea</option>
-                                <option value="AU">Australia</option>
-                                <option value="AT">Austria</option>
-                                <option value="FR">France</option>
-                                <option value="CN">China</option>
-                                <option value="DE">Germany</option>
-                                <option value="IT">Italy</option>
-                                <option value="ES">Spain</option>
-                                <option value="CA">Canada</option>
-                                <option value="UK">United Kingdom</option>
-                                <option value="US">United States</option>
-                            </select>
-                        </span>
-                        <div class="_ac-content">
-                            <ul id="channel-list"></ul>
-                            <footer class="footer"> &copy; 2024 IPTV by sen </footer>
-                        </div>
-                    </div>
-                </div>
+            <div class="channel-details">
+              <h1 id="current-title">No channel selected</h1>
+              <p id="current-description">Choose a channel from the list.</p>
             </div>
+          </div>
+
+          <div class="stream-status" id="statusMessage">
+            <span class="status-dot"></span>
+            <span>Ready</span>
+          </div>
+        </section>
+      </section>
+
+      <aside class="sidebar" id="menu">
+        <div class="sidebar-heading">
+          <div>
+            <h2>Channels</h2>
+            <p id="channel-count">Browse live TV</p>
+          </div>
+          <button id="closeMenuButton" class="icon-button mobile-close" aria-label="Close channel list">
+            <i class="fas fa-times"></i>
+          </button>
         </div>
-    </div>
 
-    <!-- Scripts -->
-    <script src="script.js"></script>
-    <script type="module">
-const _0x17d055=_0x1825;(function(_0x560d77,_0x4b4376){const _0x1c290b=_0x1825,_0x9c03f1=_0x560d77();while(!![]){try{const _0x57e0e7=parseInt(_0x1c290b(0x17c))/0x1*(-parseInt(_0x1c290b(0x190))/0x2)+-parseInt(_0x1c290b(0x183))/0x3*(parseInt(_0x1c290b(0x16d))/0x4)+-parseInt(_0x1c290b(0x18a))/0x5*(-parseInt(_0x1c290b(0x180))/0x6)+parseInt(_0x1c290b(0x178))/0x7+-parseInt(_0x1c290b(0x174))/0x8*(parseInt(_0x1c290b(0x17d))/0x9)+parseInt(_0x1c290b(0x17b))/0xa*(-parseInt(_0x1c290b(0x18d))/0xb)+parseInt(_0x1c290b(0x18c))/0xc;if(_0x57e0e7===_0x4b4376)break;else _0x9c03f1['push'](_0x9c03f1['shift']());}catch(_0x80960e){_0x9c03f1['push'](_0x9c03f1['shift']());}}}(_0x2e41,0x59c35));import{PlyrLayout,VidstackPlayer}from'https://cdn.vidstack.io/player';const urlStreams=cD[0x4]+_0x17d055(0x181),urlChannels=cD[0x4]+_0x17d055(0x173);function _0x2e41(){const _0x53d8aa=['video','category','poster','forEach','getElementById','innerHTML','change','setItem','\x20live','Watch\x20','then','url','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22thumbnail-container\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<img\x20src=\x22','DOMContentLoaded','3224neERsD','name','logo','addEventListener','channel','https://c105.github.com','channels.json','8bZUaCB','className','all','Error\x20fetching\x20data:','5116622KuTMgg','lastPlayedSrc','card','30NyefFx','224625mKlIIv','6536205wICdZQ','getItem','appendChild','3862062xsTPRg','streams.json','parse','1101brWmtA','title','find','</span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span\x20class=\x22channel-info\x22>','player','json','createDocumentFragment','5TbtNNz','channel-list','4390200spuKfq','462484WRpLVu','dataset','</span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20','2QfHClv','alt_names','network','\x22\x20alt=\x22\x22\x20class=\x22thumbnail\x22\x20style=\x22max-height:\x2072px\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</td>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<td\x20style=\x22padding-left:\x2010px\x22\x20colspan=\x222\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span\x20style=\x22font-size:\x2030px\x22>','\x0a\x20\x20\x20\x20\x20\x20\x20\x20<table\x20border=\x220\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<tr>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<td\x20rowspan=\x222\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<img\x20src=\x22','country'];_0x2e41=function(){return _0x53d8aa;};return _0x2e41();}function _0x1825(_0xca6dde,_0x4d8f74){const _0x2e41c3=_0x2e41();return _0x1825=function(_0x18252c,_0x362498){_0x18252c=_0x18252c-0x168;let _0x2295af=_0x2e41c3[_0x18252c];return _0x2295af;},_0x1825(_0xca6dde,_0x4d8f74);}let streamsPromise=fetch(urlStreams)[_0x17d055(0x169)](_0x5683be=>_0x5683be[_0x17d055(0x188)]()),channelsPromise=fetch(urlChannels)['then'](_0x465b26=>_0x465b26[_0x17d055(0x188)]());async function fetchChannelsByCountry(_0x55a6d5){const _0x197c99=_0x17d055;try{const [_0x525e8a,_0x203652]=await Promise[_0x197c99(0x176)]([streamsPromise,channelsPromise]),_0x57f6c3=_0x203652['filter'](_0x126699=>_0x126699[_0x197c99(0x195)]===_0x55a6d5&&_0x126699[_0x197c99(0x197)]!=='xxx'),_0x1ed8a1=document[_0x197c99(0x19a)](_0x197c99(0x18b));_0x1ed8a1['innerHTML']='';const _0x36e529=document[_0x197c99(0x189)]();_0x57f6c3[_0x197c99(0x199)](_0x467333=>{const _0x1543b7=_0x197c99,_0x2198e7=_0x525e8a[_0x1543b7(0x185)](_0x539350=>_0x539350[_0x1543b7(0x171)]===_0x467333['id']);if(_0x2198e7){const _0x35117f=document['createElement']('li');_0x35117f[_0x1543b7(0x175)]=_0x1543b7(0x17a),_0x35117f[_0x1543b7(0x18e)]['src']=_0x2198e7[_0x1543b7(0x16a)],_0x35117f[_0x1543b7(0x18e)][_0x1543b7(0x198)]=_0x467333['logo'],_0x35117f[_0x1543b7(0x19b)]=_0x1543b7(0x16b)+_0x467333[_0x1543b7(0x16f)]+'\x22\x20alt=\x22\x22\x20class=\x22thumbnail\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22text-container\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span\x20class=\x22channel-name\x22>'+(_0x467333[_0x1543b7(0x192)]||_0x467333[_0x1543b7(0x16e)])+_0x1543b7(0x186)+(_0x467333[_0x1543b7(0x191)]||'')+_0x1543b7(0x18f),_0x35117f[_0x1543b7(0x170)](cD[0x3],()=>loadVideo(_0x2198e7[_0x1543b7(0x16a)],_0x467333[_0x1543b7(0x16f)],_0x467333['name'])),_0x36e529[_0x1543b7(0x17f)](_0x35117f);}}),_0x1ed8a1[_0x197c99(0x17f)](_0x36e529);}catch(_0x553774){console['error'](_0x197c99(0x177),_0x553774);}}async function loadVideo(_0xd0d4ef,_0x410ae4,_0x10ff7e){const _0x3d3261=_0x17d055;setMetaTags(_0x10ff7e,_0x3d3261(0x168)+_0x10ff7e+'\x20live\x20on\x20c105.github.com\x20—\x20your\x20go-to\x20source\x20for\x20seamless\x20streaming.',_0x3d3261(0x172),_0x410ae4),checkM3U8Status(_0xd0d4ef),document[_0x3d3261(0x184)]=_0x3d3261(0x168)+_0x10ff7e+_0x3d3261(0x19e);const _0x2b0a5f=document[_0x3d3261(0x19a)](_0x3d3261(0x187));_0x2b0a5f['innerHTML']=_0x3d3261(0x194)+_0x410ae4+_0x3d3261(0x193)+_0x10ff7e+'</span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</td>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</tr>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<tr>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<td\x20style=\x22padding-left:\x2010px\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span\x20class=\x22channel-info\x22\x20id=\x22statusMessage\x22></span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</td>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<td>\x0a\x09\x09\x09\x09<!--//<button\x20class=\x22favorite-button\x22\x20onclick=\x22toggleFavorite(\x271\x27)\x22\x20style=\x22font-height:10px\x22>\x0a\x20\x20\x20\x20\x20\x20<i\x20class=\x22fas\x20fa-heart\x22></i>\x20Save\x20to\x20Favorites</button>-->\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</td>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</tr>\x0a\x20\x20\x20\x20\x20\x20\x20\x20</table>\x0a\x20\x20\x20\x20',await VidstackPlayer['create']({'target':'#player','title':_0x10ff7e,'src':_0xd0d4ef,'viewType':_0x3d3261(0x196),'playsInline':!![],'poster':_0x410ae4,'autoplay':!![],'fullscreen':{'enabled':![],'fallback':![]},'layout':new PlyrLayout({'thumbnails':_0x410ae4})}),localStorage[_0x3d3261(0x19d)](_0x3d3261(0x179),JSON['stringify']({'src':_0xd0d4ef,'poster':_0x410ae4,'title':_0x10ff7e}));}async function loadLastPlayedVideo(){const _0x2bec83=_0x17d055,_0x365db5=JSON[_0x2bec83(0x182)](localStorage[_0x2bec83(0x17e)](_0x2bec83(0x179)));_0x365db5&&await loadVideo(_0x365db5['src'],_0x365db5[_0x2bec83(0x198)],_0x365db5[_0x2bec83(0x184)]);}document['getElementById']('country-selector')['addEventListener'](_0x17d055(0x19c),function(){fetchChannelsByCountry(this['value']);}),document[_0x17d055(0x170)](_0x17d055(0x16c),()=>{fetchChannelsByCountry('PH'),loadLastPlayedVideo();});
-	</script>
+        <div class="sidebar-controls">
+          <label class="search-box">
+            <i class="fas fa-search"></i>
+            <input id="channel-search" type="search" placeholder="Search channels..." autocomplete="off">
+            <button id="clear-search" type="button" aria-label="Clear search" hidden>
+              <i class="fas fa-times"></i>
+            </button>
+          </label>
+
+          <label class="country-box">
+            <i class="fas fa-globe"></i>
+            <select id="country-selector" aria-label="Select country">
+              <option value="PH">Philippines</option>
+              <option value="JP">Japan</option>
+              <option value="TW">Taiwan</option>
+              <option value="KR">South Korea</option>
+              <option value="AU">Australia</option>
+              <option value="AT">Austria</option>
+              <option value="FR">France</option>
+              <option value="CN">China</option>
+              <option value="DE">Germany</option>
+              <option value="IT">Italy</option>
+              <option value="ES">Spain</option>
+              <option value="CA">Canada</option>
+              <option value="GB">United Kingdom</option>
+              <option value="US">United States</option>
+            </select>
+            <i class="fas fa-chevron-down select-arrow"></i>
+          </label>
+        </div>
+
+        <div class="channel-list-wrap">
+          <div id="loading-message" class="list-message">
+            <i class="fas fa-spinner fa-spin"></i>
+            <span>Loading channels...</span>
+          </div>
+
+          <ul id="channel-list" aria-label="Available channels"></ul>
+
+          <div id="empty-message" class="list-message" hidden>
+            <i class="fas fa-tv"></i>
+            <span>No channels found.</span>
+          </div>
+        </div>
+
+        <footer class="sidebar-footer">
+          <span>© 2026 IPTV by sen</span>
+          <button id="refreshChannels" type="button" title="Refresh channels">
+            <i class="fas fa-rotate"></i> Refresh
+          </button>
+        </footer>
+      </aside>
+
+    </main>
+  </div>
+
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <script type="module" src="script.js"></script>
 </body>
 </html>
